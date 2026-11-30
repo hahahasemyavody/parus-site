@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="ПАРУС — твоё расписание без штормов и накладок">
+  <title>ПАРУС — расписание без штормов</title>
+  <!-- Ваш фавикон: положите favicon.png рядом с index.html -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#1d4ed8;--cyan:#0ea5e9;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--white:#fff;--sidebar:264px;--shadow:0 12px 35px rgba(15,23,42,.055)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer}
+    .app{min-height:100vh;display:flex}.sidebar{width:var(--sidebar);background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}.brand-image{display:block;width:170px;max-width:100%;height:auto;object-fit:contain;object-position:left center}.brand-mark{width:39px;height:39px}.brand-name{font:800 22px Manrope,sans-serif;letter-spacing:3px;color:var(--ink)}
+    .nav-caption{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#94a3b8;padding:12px 12px 9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#64748b;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600;transition:.2s}.nav button:hover{background:#f1f5f9;color:var(--ink)}.nav button.active{background:#eff6ff;color:var(--blue)}.nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .side-bottom{margin-top:auto}.help-card{padding:16px;border-radius:15px;background:linear-gradient(145deg,#eff6ff,#ecfeff);border:1px solid #dbeafe}.help-card strong{display:block;font:700 13px Manrope;margin-bottom:6px}.help-card p{font-size:11px;line-height:1.5;color:#64748b;margin:0 0 12px}.help-card a{font-size:11px;font-weight:700;color:var(--blue);text-decoration:none}.profile{display:flex;align-items:center;gap:10px;padding:19px 8px 0}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dbeafe;color:#1e40af;font-weight:700}.profile b{font-size:12px}.profile small{display:block;color:#94a3b8;font-size:10px;margin-top:3px}
+    .main{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));padding:27px 38px 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.crumb{font-size:12px;color:#94a3b8}.crumb b{color:#475569;font-weight:600}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:11px;color:#64748b;display:grid;place-items:center}.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}.demo-pill{border-radius:20px;background:#eff6ff;color:#1d4ed8;font-size:10px;font-weight:700;padding:8px 11px;letter-spacing:.3px}
+    .page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--cyan);font-weight:800;margin-bottom:8px}.heading h1{font:800 28px Manrope,sans-serif;letter-spacing:-.7px;margin:0}.heading p{color:var(--muted);margin:7px 0 0;font-size:13px}.date-chip{background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:11px;color:#475569;font-size:12px;font-weight:600}
+    .search-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:20px}.search-title{font:700 14px Manrope;margin:0 0 5px}.search-sub{font-size:11px;color:#94a3b8;margin:0 0 15px}.search-row{display:flex;gap:10px}.search-wrap{position:relative;flex:1}.search-wrap svg{position:absolute;left:14px;top:13px;width:17px;height:17px;stroke:#94a3b8;fill:none;stroke-width:2}.search-wrap input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px 0 42px;outline:none;color:var(--ink);background:#fff}.search-wrap input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe}.primary{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;padding:0 20px;box-shadow:0 5px 12px #1d4ed82b;transition:.2s}.primary:hover{background:#1e40af;transform:translateY(-1px)}.suggestions{display:none;position:absolute;z-index:3;top:48px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);overflow:hidden}.suggestions.show{display:block}.suggestions button{display:block;width:100%;padding:12px 14px;text-align:left;background:#fff;border:0;color:#334155}.suggestions button:hover{background:#f8fafc}.suggestions small{display:block;color:#94a3b8;margin-top:3px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;display:flex;align-items:center;gap:13px}.stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#eff6ff;color:var(--blue);font-size:17px}.stat:nth-child(2) .stat-icon{background:#ecfeff;color:#0891b2}.stat:nth-child(3) .stat-icon{background:#f0fdf4;color:#059669}.stat strong{font:800 20px Manrope;display:block}.stat span{font-size:10px;color:#94a3b8;display:block;margin-top:2px}
+    .schedule-panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.schedule-head{display:flex;align-items:center;justify-content:space-between;padding:18px 21px;border-bottom:1px solid #f1f5f9}.schedule-head h2{font:700 15px Manrope;margin:0}.week-controls{display:flex;align-items:center;gap:8px}.week-controls button{border:1px solid var(--line);background:#fff;width:29px;height:29px;border-radius:8px;color:#64748b}.week-label{font-size:11px;font-weight:600;color:#64748b;min-width:120px;text-align:center}.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:15px}.day{border:1px solid #edf2f7;border-radius:12px;min-height:265px;overflow:hidden;background:#fff}.day.today{border-color:#7dd3fc;background:#fafdff}.day-head{padding:12px 11px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center}.day-head b{font-size:11px}.day-head span{font-size:10px;color:#94a3b8}.today .day-head{background:#f0f9ff}.today .day-head b{color:var(--blue)}.lesson{margin:9px;padding:10px 9px;border-radius:9px;border-left:3px solid #3b82f6;background:#dbeafe;color:#1e40af}.lesson.practice{background:#d1fae5;color:#065f46;border-color:#10b981}.lesson.lab{background:#ede9fe;color:#5b21b6;border-color:#8b5cf6}.lesson.replace{background:#fef3c7;color:#92400e;border-color:#f59e0b}.lesson time{font-size:9px;font-weight:700;display:block;margin-bottom:6px;opacity:.8}.lesson b{font-size:10px;line-height:1.35;display:block}.lesson small{font-size:9px;display:block;margin-top:6px;opacity:.8;line-height:1.4}.empty{font-size:10px;color:#cbd5e1;text-align:center;padding:35px 5px}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 20px 18px;color:#64748b;font-size:10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:3px;margin-right:5px}.notice{font-size:10px;color:#94a3b8;margin:13px 3px 0;line-height:1.5}
+    .content-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}.content-card h2{font:700 16px Manrope;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.sub-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #f1f5f9}.sub-row:last-child{border:0}.sub-row b{font-size:12px;display:block}.sub-row small{color:#94a3b8;font-size:10px;display:block;margin-top:4px}.switch{width:39px;height:22px;border:0;border-radius:20px;background:#cbd5e1;padding:3px;transition:.2s}.switch:after{content:"";display:block;width:16px;height:16px;background:white;border-radius:50%;transition:.2s}.switch.on{background:var(--blue)}.switch.on:after{transform:translateX(17px)}.empty-state{padding:38px 15px;text-align:center;color:#94a3b8}.empty-state .big{font-size:30px;margin-bottom:10px}.empty-state b{display:block;color:#334155;margin-bottom:6px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1050px){.main{padding:24px}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.sidebar{width:70px;padding:20px 9px}.brand{padding:0 7px 25px}.brand-image{width:44px;height:44px;object-fit:contain}.brand-name,.nav-caption,.nav button span,.help-card,.profile>div:last-child{display:none}.nav button{justify-content:center;padding:13px 8px}.side-bottom{display:none}.main{margin-left:70px;width:calc(100% - 70px);padding:20px 14px}.heading h1{font-size:23px}.heading{align-items:flex-start;gap:10px;flex-direction:column}.stats{gap:7px}.stat{padding:11px 9px;gap:7px}.stat-icon{width:30px;height:30px}.stat strong{font-size:16px}.stat span{font-size:9px}.search-row{flex-direction:column}.primary{height:42px}.days{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px}.schedule-head{padding:14px}.week-label{min-width:100px;font-size:10px}.demo-pill{display:none}}@media(max-width:420px){.days{grid-template-columns:1fr}.day{min-height:130px}.empty{padding:15px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <!-- Ваш логотип. Файл logo.png должен лежать рядом с index.html -->
+      <img class="brand-image" src="logo.png" alt="ПАРУС">
+    </div>
+    <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav class="nav">
+      <button class="active" data-page="schedule"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Расписание</span></button>
+      <button data-page="subscriptions"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Подписки</span></button>
+      <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>О проекте</span></button>
+    </nav>
+    <div class="side-bottom">
+      <div class="help-card"><strong>Держим курс вместе</strong><p>Нашли неточность или хотите предложить улучшение?</p><a href="mailto:hello@my-parus.ru">Связаться с командой ↗</a></div>
+      <div class="profile"><div class="avatar">П</div><div><b>Гость ПАРУСА</b><small>Демо-режим</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb">ПАРУС <span style="padding:0 7px;color:#cbd5e1">/</span> <b id="crumb">Расписание</b></div><div class="top-actions"><span class="demo-pill">ПРЕЗЕНТАЦИОННАЯ ВЕРСИЯ</span><button class="icon-btn" id="themeBtn" title="Переключить оформление"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></button></div></header>
+
+    <section class="page active" id="schedule">
+      <div class="heading"><div><div class="eyebrow">ВАША УЧЕБНАЯ НАВИГАЦИЯ</div><h1>Расписание без штормов</h1><p>Все занятия — в одном месте. Понятно, удобно, всегда под рукой.</p></div><div class="date-chip">⌁ САФУ им. М. В. Ломоносова</div></div>
+      <div class="search-card">
+        <h3 class="search-title">Найдите своё расписание</h3><p class="search-sub">Введите фамилию, имя и отчество или номер учебной группы</p>
+        <div class="search-row"><div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="fio" autocomplete="off" placeholder="Например, Анна Александрова или 171608"><div class="suggestions" id="suggestions"><button data-value="Анна Александрова">Анна Александрова<small>Демонстрационный профиль · группа 171608</small></button><button data-value="171608">171608<small>Группа · Менеджмент</small></button><button data-value="Трескина Татьяна Алексеевна">Трескина Татьяна Алексеевна<small>Пример ввода ФИО · демо-профиль</small></button></div></div><button class="primary" id="searchBtn">Показать расписание</button></div>
+      </div>
+      <div class="stats"><div class="stat"><div class="stat-icon">▦</div><div><strong id="lessonCount">15</strong><span>занятия на неделе</span></div></div><div class="stat"><div class="stat-icon">◷</div><div><strong>1</strong><span>свободный день</span></div></div><div class="stat"><div class="stat-icon">⌖</div><div><strong>2</strong><span>учебных корпуса</span></div></div></div>
+      <div class="schedule-panel"><div class="schedule-head"><h2 id="scheduleTitle">Расписание группы 141302</h2><div class="week-controls"><button id="prevWeek" aria-label="Предыдущая неделя">‹</button><span class="week-label" id="weekLabel">30 ноя — 4 дек</span><button id="nextWeek" aria-label="Следующая неделя">›</button></div></div><div class="days" id="days"></div><div class="legend"><span><i style="background:#3b82f6"></i>Лекция</span><span><i style="background:#10b981"></i>Практика</span><span><i style="background:#8b5cf6"></i>Лабораторная</span><span><i style="background:#f59e0b"></i>Замена</span></div></div>
+      <p class="notice">Расписание группы 141302 и даты 30.11–04.12.2026 взяты с открытой страницы РУЗ САФУ. Поиск по ФИО, подписки и часть интерфейса пока демонстрационные; прямого подключения к РУЗ и автоматического обновления в этом прототипе нет.</p>
+    </section>
+
+    <section class="page" id="subscriptions">
+      <div class="heading"><div><div class="eyebrow">ПЕРСОНАЛЬНЫЕ УВЕДОМЛЕНИЯ</div><h1>Подписки</h1><p>Выберите, о каких изменениях расписания вы хотите узнавать.</p></div></div>
+      <div class="content-card"><h2>Настройте уведомления</h2><p class="muted">В рабочей версии ПАРУС будет сообщать об изменениях, чтобы важная информация не терялась в общем потоке.</p>
+        <div class="sub-row"><div><b>Изменения в расписании</b><small>Переносы, отмены и замены занятий</small></div><button class="switch on" aria-label="Переключить" data-switch="0"></button></div>
+        <div class="sub-row"><div><b>Напоминания о занятиях</b><small>Напоминание перед началом пары</small></div><button class="switch on" aria-label="Переключить" data-switch="1"></button></div>
+        <div class="sub-row"><div><b>Изменение аудитории</b><small>Если занятие перенесли в другой корпус или кабинет</small></div><button class="switch" aria-label="Переключить" data-switch="2"></button></div>
+        <div class="sub-row"><div><b>Свободные аудитории</b><small>Подбор пространства для самостоятельной работы</small></div><button class="switch" aria-label="Переключить" data-switch="3"></button></div>
+        <p class="notice">Переключатели работают локально в демо-режиме. Реальная отправка push-уведомлений и синхронизация с VK появятся после подключения серверной части.</p>
+      </div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="heading"><div><div class="eyebrow">ПЛАТФОРМА АВТОМАТИЗАЦИИ РАСПИСАНИЙ УЧЕБНЫХ СИСТЕМ</div><h1>О проекте ПАРУС</h1><p>Интеллектуальная навигация учебного процесса.</p></div></div>
+      <div class="content-card"><h2>ПАРУС — твоё расписание без штормов и накладок</h2><p class="muted">ПАРУС — концепция облачной платформы для автоматизации планирования учебного процесса и навигации студентов. Проект предполагает единый адаптивный сервис для студентов и преподавателей, а также инструменты для учебно-методических подразделений вузов.</p>
+      <div class="sub-row"><div><b>Умное планирование</b><small>Автоматизированное формирование учебной сетки с учётом ограничений.</small></div><span style="color:#1d4ed8;font-size:20px">⌘</span></div>
+      <div class="sub-row"><div><b>Быстрые замены</b><small>Подбор возможных вариантов при изменении условий проведения занятий.</small></div><span style="color:#1d4ed8;font-size:20px">↻</span></div>
+      <div class="sub-row"><div><b>Единая цифровая среда</b><small>Веб-интерфейс, мобильная версия и интеграция с привычными сервисами.</small></div><span style="color:#1d4ed8;font-size:20px">⌁</span></div>
+      <p class="muted" style="margin-top:18px">Пилотная площадка проекта — САФУ им. М. В. Ломоносова.</p><a href="https://ruz.narfu.ru/" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:700;text-decoration:none;font-size:12px">Открыть официальное расписание САФУ ↗</a></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  const daysData = [
+    {name:'Понедельник',date:'30 ноя',lessons:[
+      {time:'12:00–13:35',type:'practice',title:'Организация проектной деятельности обучающихся',teacher:'Балюк В. Г.',room:'47 · ул. Смольный Буян, 3'},
+      {time:'14:30–16:05',type:'practice',title:'Организация проектной деятельности обучающихся',teacher:'Балюк В. Г.',room:'47 · ул. Смольный Буян, 3'},
+      {time:'16:15–17:50',type:'lab',title:'Педагогическое физкультурно-спортивное совершенствование',teacher:'Малышев А. Н.',room:'Игровой зал · ул. Смольный Буян, 3'}]},
+    {name:'Вторник',date:'1 дек',lessons:[
+      {time:'12:00–13:35',type:'practice',title:'Организация проектной деятельности обучающихся',teacher:'Балюк В. Г.',room:'53 · ул. Смольный Буян, 3'},
+      {time:'14:30–16:05',type:'practice',title:'Организация проектной деятельности обучающихся',teacher:'Балюк В. Г.',room:'53 · ул. Смольный Буян, 3'},
+      {time:'16:15–17:50',type:'lecture',title:'Теория и методика обучения и воспитания',teacher:'Поликарпова И. Н.',room:'305 · пр. Ломоносова, 2'},
+      {time:'18:00–19:35',type:'lecture',title:'Теория и методика обучения и воспитания',teacher:'Поликарпова И. Н.',room:'305 · пр. Ломоносова, 2'}]},
+    {name:'Среда',date:'2 дек',lessons:[
+      {time:'08:20–09:55',type:'practice',title:'Современные средства оценивания результатов обучения',teacher:'Павозкова О. Е.',room:'305 · пр. Ломоносова, 2'},
+      {time:'10:10–11:45',type:'practice',title:'Современные средства оценивания результатов обучения',teacher:'Павозкова О. Е.',room:'305 · пр. Ломоносова, 2'},
+      {time:'12:00–13:35',type:'practice',title:'Современные средства оценивания результатов обучения',teacher:'Павозкова О. Е.',room:'305 · пр. Ломоносова, 2'}]},
+    {name:'Четверг',date:'3 дек',lessons:[
+      {time:'08:20–09:55',type:'practice',title:'Занятие ВУЦ',teacher:'Преподаватель уточняется',room:'Выход 5 · пр. Ленинградский, 40'},
+      {time:'10:10–11:45',type:'practice',title:'Занятие ВУЦ',teacher:'Преподаватель уточняется',room:'Выход 5 · пр. Ленинградский, 40'},
+      {time:'12:00–13:35',type:'practice',title:'Занятие ВУЦ',teacher:'Преподаватель уточняется',room:'Выход 5 · пр. Ленинградский, 40'},
+      {time:'14:30–16:05',type:'practice',title:'Занятие ВУЦ',teacher:'Преподаватель уточняется',room:'Выход 5 · пр. Ленинградский, 40'}]},
+    {name:'Пятница',date:'4 дек',lessons:[
+      {time:'12:00–13:35',type:'practice',title:'Безопасность в образовательных учреждениях',teacher:'Поляшова Н. В.',room:'304 · пр. Ломоносова, 2'},
+      {time:'14:30–16:05',type:'practice',title:'Безопасность в образовательных учреждениях',teacher:'Поляшова Н. В.',room:'304 · пр. Ломоносова, 2'},
+      {time:'16:15–17:50',type:'lab',title:'Педагогическое физкультурно-спортивное совершенствование',teacher:'Малышев А. Н.',room:'Игровой зал · ул. Смольный Буян, 3'}]}
+  ];
+  const labels={practice:'Практика',lecture:'Лекция',lab:'Лабораторная',replace:'Замена'};
+  let weekOffset=0;
+  const daysEl=document.getElementById('days');
+  function renderSchedule(){
+    daysEl.innerHTML='';
+    daysData.forEach((day,i)=>{
+      const date=weekOffset===0?day.date:`${i+1+weekOffset*7} ${weekOffset>0?'дек':'ноя'}`;
+      const el=document.createElement('div');el.className='day'+(i===0&&weekOffset===0?' today':'');
+      el.innerHTML=`<div class="day-head"><b>${day.name}</b><span>${date}</span></div>`;
+      if(!day.lessons.length)el.innerHTML+='<div class="empty">Занятий нет<br>Можно выдохнуть ☁</div>';
+      day.lessons.forEach(l=>{el.innerHTML+=`<div class="lesson ${l.type}"><time>${l.time} · ${labels[l.type]}</time><b>${l.title}</b><small>${l.teacher}<br>${l.room}</small></div>`});
+      daysEl.appendChild(el);
+    });
+    document.getElementById('weekLabel').textContent=weekOffset===0?'30 ноя — 4 дек':weekOffset>0?`${7+weekOffset*7} — ${11+weekOffset*7} дек`:`${23+weekOffset*7} — ${27+weekOffset*7} ноя`;
+  }
+  renderSchedule();
+  const fio=document.getElementById('fio'),suggestions=document.getElementById('suggestions');
+  fio.addEventListener('focus',()=>suggestions.classList.add('show'));
+  fio.addEventListener('input',()=>suggestions.classList.toggle('show',fio.value.length>0));
+  suggestions.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{fio.value=b.dataset.value;suggestions.classList.remove('show')}));
+  document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))suggestions.classList.remove('show')});
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+  document.getElementById('searchBtn').addEventListener('click',()=>{
+    const q=fio.value.trim();if(!q){toast('Введите ФИО или номер группы');fio.focus();return}
+    const known=['141302','педагогическое образование','трескина татьяна алексеевна'];
+    if(known.includes(q.toLowerCase())){document.getElementById('scheduleTitle').textContent='Расписание · '+(q==='141302'?'группа 141302':q);toast('Открыт демонстрационный профиль')}
+    else{toast('Введите номер группы 141302 или выберите демонстрационный профиль')}
+  });
+  document.getElementById('prevWeek').onclick=()=>{weekOffset--;renderSchedule()};
+  document.getElementById('nextWeek').onclick=()=>{weekOffset++;renderSchedule()};
+  document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(btn.dataset.page).classList.add('active');
+    const names={schedule:'Расписание',subscriptions:'Подписки',about:'О проекте'};document.getElementById('crumb').textContent=names[btn.dataset.page];
+  }));
+  document.querySelectorAll('.switch').forEach(s=>s.addEventListener('click',()=>{s.classList.toggle('on');toast(s.classList.contains('on')?'Уведомление включено':'Уведомление выключено')}));
+  document.getElementById('themeBtn').onclick=()=>toast('Тёмная тема будет добавлена в следующей версии');
+</script>
+</body>
+</html>
